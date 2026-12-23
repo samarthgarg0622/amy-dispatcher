@@ -26,6 +26,12 @@ Open a top-level **Codex** chat outside any project and name it **AMY**. Send th
 
 Send a request such as “AMY, open a task in the Website project to review the checkout flow and report the findings.” Open the returned task chat to see progress and the reviewed report. The destination project needs subagent support for delegated work.
 
+### Task cost
+
+The reviewed report in the project chat includes a **Task cost** line covering the lead and its delegated work. It gives the attributable charge and currency when available, or measured usage and a separately labeled API-equivalent estimate for the portion with verified prices. Credits stay in credits. The report identifies missing coverage, including the response that delivers the report.
+
+On supported local Codex sessions, the project lead can run the installed updater’s `task-usage` command with the thread IDs returned by its delegates, parents first. It reads local metering for the current task and the supplied descendants. Pass `--native` to also request thread-specific metering from a supported local Codex app server. The report distinguishes provider-reported USD usage, estimated credits, API-equivalent prices and invoiced charges. Tasks can finish with a cost marked unknown if metering is unavailable.
+
 ## Updates in Codex
 
 AMY checks during activation and on the first dispatch of a later day in the same chat, if the session can access the updater and source. When it sees a newer stable tag, it tells you which version is available. Read the [changelog](CHANGELOG.md) to see what changed.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+- Include task cost, usage and coverage in the reviewed project report. Add an optional local usage reader for the lead and its delegated work.
+
 ## 1.1.0
 
 - Publish AMY as an MIT-licensed source repository with versioned Git releases.
