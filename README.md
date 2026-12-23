@@ -31,7 +31,7 @@ Send a request such as “AMY, open a task in the Website project to review the 
 AMY checks during activation and on the first dispatch of a later day in the same chat, if the session can access the updater and source. When it sees a newer stable tag, it tells you which version is available. Read the [changelog](CHANGELOG.md) to see what changed.
 
 - Say **“Check for AMY updates”** to check on demand.
-- After AMY shows a release, say **“Update AMY to vX.Y.Z”** to install that offer. AMY applies the exact Git tag object it reported and re-reads the profile.
+- After AMY shows a release, say **“Update AMY to vX.Y.Z”** to install that offer. AMY applies the exact Git tag object from the check and re-reads the profile.
 - Say **“Skip this AMY update”** to dismiss the offer in this chat. You can check again whenever you want.
 - Say **“Roll back AMY”** to restore the preceding local installation. After migrating from the ZIP, rolling back from the first managed release restores your original profile.
 

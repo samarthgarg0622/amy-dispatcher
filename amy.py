@@ -20,7 +20,6 @@ TAG = re.compile(r"v(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8}
 OID = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
 IDENTIFIER = re.compile(r"[0-9a-f]{32}")
 PAYLOAD = ("AMY.toml", "amy.py", "VERSION")
-PROFILE_LINK = "../amy/dispatcher/current/AMY.toml"
 CODEX_HOME = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex").expanduser().resolve()
 ROOT = CODEX_HOME / "amy" / "dispatcher"
 PROFILE = CODEX_HOME / "agents" / "AMY.toml"
@@ -154,6 +153,10 @@ def verify_generation(label):
     return state
 
 
+def profile_link():
+    return os.path.relpath(ROOT / "current" / "AMY.toml", PROFILE.parent.resolve())
+
+
 def active():
     try:
         target = os.readlink(PROFILE)
@@ -161,7 +164,7 @@ def active():
         if not PROFILE.is_symlink():
             return None, None
         raise
-    if target != PROFILE_LINK:
+    if target != profile_link():
         raise UpdateError("The AMY profile points elsewhere. Save it separately before installing.")
     selection = Path(os.readlink(ROOT / "current"))
     if selection.parts != ("releases", selection.name):
@@ -242,7 +245,7 @@ def install(explicit_source):
         PROFILE.parent.mkdir(parents=True, mode=0o700, exist_ok=True)
         switch(ROOT / "current", f"releases/{new_label}")
         if state is None:
-            switch(PROFILE, PROFILE_LINK)
+            switch(PROFILE, profile_link())
         return {"status": "installed", "version": tag}
 
 
