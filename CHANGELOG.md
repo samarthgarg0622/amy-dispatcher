@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+
+- Add a portable AMY skill for Claude Code and for upload to Claude chat, with project handoff, task verification and cost reporting adapted to the tools available in the session.
+- Document host-specific installation, activation, update and removal alongside the existing Codex profile.
+
 ## 1.2.0
 
 - Include task cost, usage and coverage in the reviewed project report. Add an optional local usage reader for the lead and its delegated work.

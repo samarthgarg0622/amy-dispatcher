@@ -1,8 +1,14 @@
 # AMY Dispatcher
 
-AMY is a personal intake chat for work across Codex projects. Give it a task and a destination project. AMY opens a visible task chat in that project and returns its reference. The destination chat owns the work, verification, and report.
+AMY routes a task to its project and gives the destination a workflow for implementation, verification, independent review and cost reporting. Choose the integration for your app.
 
-## Install
+- **Codex desktop** can open a visible task chat in a named project and return its reference. Follow the Codex instructions below.
+- **Claude Code** can load AMY as a personal skill. Start a fresh session in the destination repository and invoke `/amy`.
+- **Claude chat** can load an uploaded AMY skill. Work with the project context and tools available in that conversation.
+
+For Claude installation, updates, removal and capability limits, see the [Claude setup guide](CLAUDE-HOSTS.md).
+
+## Install in Codex
 
 Use macOS or Linux with Git, Python 3.11 or newer, and the Codex desktop app with project lookup and chat creation available. Add or join the projects you want to dispatch to before using AMY. Use the same `CODEX_HOME` as the desktop app if you changed it from `~/.codex`.
 
